@@ -32,3 +32,6 @@ stackedLayoutEnabled=false
 stairLayoutEnabled=false
 threeColumnLayoutEnabled=false
 tileLayoutEnabled=false
+
+[Windows]
+PerOutputVirtualDesktops=true
