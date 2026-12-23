@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "Windows and Tasks",
+        "Description": "Compact virtual desktop switcher",
+        "Icon": "user-desktop",
+        "Id": "local.dwmpager",
+        "License": "MIT",
+        "Name": "Compact Desktop Pager",
+        "Version": "1.6"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
