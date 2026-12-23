@@ -14,15 +14,18 @@ set $down j
 set $up k
 set $right l
 # Your preferred terminal emulator
-set $term kitty
+set $term ghostty
 # Your preferred application launcher
 set $menu wofi --show drun
 
 ### Output configuration
 #
+include ~/.config/sway/outputs
+#
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 #output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
-output * bg /home/ahmed/Pictures/Downloads/City_Japan.png fill
+#output * bg /home/ahmed/Pictures/Downloads/City_Japan.png fill
+output * bg /home/ahmed/Pictures/Downloads/cat_girl_gun.png fill
 
 #
 # Example configuration:
@@ -39,12 +42,12 @@ default_border pixel 1px
 # The border colors:
 
 #                         border    bg        text      ind       child border
-client.focused          #AC82E9 #AC82E9 #AC82E9 #AC82E9 #AC82E9
-#141216 #d8cab8 #AC82E9 #d8cab8
-client.focused_inactive #141216 #141216 #d8cab8 #AC82E9 #AC82E9
-client.unfocused        #141216 #141216 #d8cab8 #AC82E9 #AC82E9
-client.urgent           #141216 #141216 #d8cab8 #AC82E9 #fcb167
-client.placeholder      #141216 #141216 #d8cab8 #AC82E9 #AC82E9
+# Synced with ~/.config/waybar/colors.css (matugen Material You palette)
+client.focused          #aec6ff #2c4678 #e2e2e9 #aec6ff #aec6ff
+client.focused_inactive #44474f #1e1f25 #c5c6d0 #44474f #44474f
+client.unfocused        #33353a #121318 #8e9099 #33353a #33353a
+client.urgent           #ffb4ab #93000a #ffdad6 #ffb4ab #ffb4ab
+client.placeholder      #44474f #121318 #8e9099 #44474f #44474f
 
 
 ### Idle configuration
@@ -184,6 +187,11 @@ input type:touchpad {
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
+
+    # Keep floating windows (file pickers, dialogs, etc.) centered in the
+    # usable area instead of wherever the client asks to spawn, so they
+    # don't end up hidden under the top bar.
+    for_window [floating] move position center
 #
 # Scratchpad:
 #
@@ -248,7 +256,7 @@ bar {
 #toggle way bar
 bindsym $mod+Shift+x exec pkill -USR1 waybar
 
-exec_always --no-startuo-id ~/.config/sway/powernotification.sh
+exec_always --no-startup-id ~/.config/sway/powernotification.sh
 exec_always --no-startup-id ~/.config/sway/swayidle.sh
 
 include /etc/sway/config.d/*

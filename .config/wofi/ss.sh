@@ -19,7 +19,7 @@ case "$choice" in
     mv "$FILEPATH" "$SAVE_PATH"
     notify-send "Screenshot saved"
     ;;
-  "Both")
+  "Copy and Save")
     wl-copy --type image/png < "$FILEPATH"
     mv "$FILEPATH" "$SAVE_PATH"
     notify-send "Screenshot saved and copied"

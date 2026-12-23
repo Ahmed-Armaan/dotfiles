@@ -1,173 +1,163 @@
 @import "colors.css";
 
-/* =====================
-   Global
-   ===================== */
+/* Calm island layout: neutral pills, accent colour only where it means something.
+   Colours come from Matugen (colors.css) so everything follows the wallpaper. */
 
 * {
     font-family: "Hack Nerd Font";
     font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
-
-/* =====================
-   Waybar Window
-   ===================== */
 
 window#waybar {
-    background-color: @surface;
+    background-color: alpha(@surface, 0.88);
     color: @on_surface;
-    border-bottom: 2px solid @outline_variant;
+    border: 1px solid alpha(@outline_variant, 0.6);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px alpha(@shadow, 0.35);
 }
 
-/* =====================
-   Buttons / Workspaces
-   ===================== */
-
-button {
-    border: none;
-    border-radius: 0;
-    box-shadow: inset 0 -2px transparent;
+window#waybar > box {
+    margin: 3px 8px;
 }
 
-button:hover {
+tooltip {
+    background-color: alpha(@surface, 0.96);
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @on_surface;
+    padding: 2px 4px;
+}
+
+/* ---------- shared pill style ---------- */
+
+#clock, #cpu, #memory, #temperature, #network, #pulseaudio,
+#backlight, #battery, #tray, #idle_inhibitor, #custom-power,
+#scratchpad, #mode, #workspaces {
     background-color: @surface_container_high;
-    box-shadow: inset 0 -2px @primary;
+    color: @on_surface;
+    border: 1px solid alpha(@outline, 0.55);
+    border-radius: 14px;
+    padding: 0 14px;
+    margin: 2px 0;
+}
+
+#clock:hover, #cpu:hover, #memory:hover, #temperature:hover,
+#network:hover, #pulseaudio:hover, #backlight:hover, #battery:hover,
+#idle_inhibitor:hover {
+    background-color: @surface_container_highest;
+    border-color: alpha(@primary, 0.8);
+}
+
+/* ---------- workspaces ---------- */
+
+#workspaces {
+    padding: 0 4px;
 }
 
 #workspaces button {
-    padding: 0 6px;
-    background-color: transparent;
+    padding: 0 9px;
+    margin: 3px 2px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
     color: @on_surface_variant;
+    box-shadow: none;
 }
 
-#workspaces button.focused {
-    background-color: @primary_container;
-    color: @on_primary_container;
-    box-shadow: inset 0 -2px @primary;
-}
-
-#workspaces button.urgent {
-    background-color: @error_container;
-    color: @on_error_container;
-}
-
-/* =====================
-   Module Base Style
-   ===================== */
-
-#clock,
-#cpu,
-#memory,
-#temperature,
-#network,
-#pulseaudio,
-#backlight,
-#battery,
-#tray,
-#idle_inhibitor {
-    padding: 0 8px;
-    margin: 0 2px;
-    border-radius: 6px;
-    background-color: @surface_container;
+#workspaces button:hover {
+    background-color: alpha(@surface_container_highest, 0.9);
     color: @on_surface;
 }
 
-/* =====================
-   Individual Modules
-   ===================== */
-
-#clock {
-    background-color: @primary_container;
-    color: @on_primary_container;
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: @primary;
+    color: @on_primary;
 }
 
-#cpu {
-    background-color: @secondary_container;
-    color: @on_secondary_container;
+#workspaces button.urgent {
+    background-color: @error;
+    color: @on_error;
 }
 
-#memory {
+#mode {
     background-color: @tertiary_container;
     color: @on_tertiary_container;
 }
 
-#temperature {
-    background-color: @secondary_container;
+/* ---------- accents: only these stand out ---------- */
+
+#clock {
+    color: @primary;
+    font-weight: 700;
 }
 
-#temperature.critical {
-    background-color: @error_container;
-    color: @on_error_container;
-}
+#pulseaudio { color: @secondary; }
+#network    { color: @primary; }
+#cpu        { color: @secondary; }
+#memory     { color: @tertiary; }
+#temperature{ color: @secondary; }
+#backlight  { color: @tertiary; }
+#battery    { color: @primary; }
 
-#network {
-    background-color: @primary_container;
+#pulseaudio.muted {
+    color: @outline;
 }
 
 #network.disconnected {
-    background-color: @error_container;
-    color: @on_error_container;
+    color: @error;
+    border-color: alpha(@error, 0.5);
 }
 
-#pulseaudio {
-    background-color: @secondary_container;
-    color: @on_secondary_container;
-}
-
-#pulseaudio.muted {
-    background-color: @surface_container_high;
-    color: @on_surface_variant;
-}
-
-#backlight {
-    background-color: @surface_container_high;
-}
-
-#battery {
-    background-color: @primary_container;
-    color: @on_primary_container;
+#temperature.critical {
+    color: @error;
+    border-color: alpha(@error, 0.6);
 }
 
 #battery.charging,
 #battery.plugged {
-    background-color: @secondary;
-    color: @on_secondary;
+    color: #a6da95;
+}
+
+#battery.warning:not(.charging) {
+    color: @tertiary;
+    border-color: alpha(@tertiary, 0.6);
 }
 
 #battery.critical:not(.charging) {
     background-color: @error;
     color: @on_error;
-    animation: blink 0.5s steps(12) infinite alternate;
+    animation: blink 0.8s steps(12) infinite alternate;
 }
 
-/* =====================
-   Idle Inhibitor
-   ===================== */
-
-#idle_inhibitor {
-    background-color: @surface_container_high;
-}
-
+#idle_inhibitor { color: @outline; }
 #idle_inhibitor.activated {
     background-color: @primary;
     color: @on_primary;
 }
 
-/* =====================
-   Tray
-   ===================== */
-
-#tray {
-    background-color: @surface_container;
-}
-
 #tray > .needs-attention {
     background-color: @error_container;
+    border-radius: 10px;
 }
 
-/* =====================
-   Animations
-   ===================== */
+#custom-power {
+    color: @error;
+    font-size: 15px;
+    padding: 0 13px;
+}
+
+#custom-power:hover {
+    background-color: @error;
+    color: @on_error;
+    border-color: @error;
+}
 
 @keyframes blink {
     to {
